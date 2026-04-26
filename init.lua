@@ -1,16 +1,17 @@
 -- Based on https://github.com/vossenwout/pookie-dotfiles/blob/main/neovim/.config/nvim/init.lua
-
+-- Based on https://tduyng.com/blog/neovim-basic-setup/
+ 
 -- Set leader = "space"
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 -- Line numbers
-vim.o.relativenumber = true
-vim.o.number = true
+vim.opt.relativenumber = true
+vim.opt.number = true
 
 -- Case-insensitive searching unless we use capital letters
-vim.o.ignorecase = true
-vim.o.smartcase = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
 
 -- Auto-wrap at 80 characters and visualise where the position 80 is located 
 vim.opt.textwidth = 80
@@ -21,6 +22,12 @@ vim.opt.cursorline = true
 
 -- Show sign colomn
 vim.opt.signcolumn = "yes"
+
+-- filesnable 24-bit colours
+vim.opt.termguicolors = true -- Enable 24-bit colors
+
+-- Don't show mode in command line
+vim.opt.showmode = false 
 
 -- File encoding
 vim.opt.fileencoding = "utf-8"
@@ -95,7 +102,7 @@ vim.cmd("syntax off") -- Make it obvious if treesitter is missing
 vim.api.nvim_create_autocmd("FileType", {
 	callback = function() pcall(vim.treesitter.start) end,
 })
-require("nvim-treesitter").install { "toml", "latex", "bibtex", "yaml" }
+require("nvim-treesitter").install { "toml", "latex", "bibtex", "yaml", "html" }
 
 -- Mini icons
 require("mini.icons").setup({})
